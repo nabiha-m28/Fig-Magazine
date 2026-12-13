@@ -28,68 +28,42 @@ export default function Navbar({ links, onLogoClick }: NavbarProps) {
   };
 
   return (
-    <header className="absolute left-0 top-0 z-50 w-full">
-      <nav className="relative flex flex-col w-full items-center px-6 py-6 text-[11px] font-black uppercase tracking-[0.28em] text-white/85 md:flex-row md:items-start md:px-12 md:py-10">
-        {/* Mobile: Logo at top */}
-        <div className="mb-4 md:hidden">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full">
-            <button
-              type="button"
-              aria-label="Home"
-              onClick={handleLogoClick}
-              className="flex h-full w-full cursor-pointer items-center justify-center"
+  <header className="relative z-50 w-full shrink-0 bg-[#301728]">
+    <nav className="relative flex w-full flex-col items-center gap-4 px-6 py-2 text-[14px] font-[Georgia] font-semibold uppercase tracking-[0.05em] text-white/85 md:flex-row md:items-center md:justify-between md:gap-8 md:px-12 md:py-5">
+      {/* FIG wordmark (replaces the circle logo) */}
+      <button
+        type="button"
+        aria-label="Home"
+        onClick={handleLogoClick}
+        className="relative z-50 cursor-pointer text-2xl font-black tracking-[0.2em] text-white transition hover:text-[#F6E7A6] md:text-3xl"
+      >
+        FIG
+      </button>
+
+      {/* Navigation links, pushed to the right on desktop */}
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 md:justify-end">
+        {links.map((link) => {
+          const isActive =
+            link.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(link.href);
+          return (
+            <Link
+              key={link.label}
+              href={link.href}
+              style={{ cursor: "pointer" }}
+              className={`relative z-50 transition ${
+                isActive
+                  ? "border-b border-[#F6E7A6] text-[#F6E7A6]"
+                  : "border-b border-transparent hover:text-white"
+              }`}
             >
-              <img
-                src="/media/png_logo.png"
-                alt="Logo"
-                className="h-full w-full rounded-full object-cover scale-150"
-              />
-            </button>
-          </div>
-        </div>
-
-        {/* Navigation links */}
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-5 gap-y-2 md:justify-start md:ml-20">
-          {links.map((link) => {
-            const isActive =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                style={{ cursor: "pointer" }}
-                className={`relative z-50 transition ${isActive
-                    ? "border-b border-[#F6E7A6] text-[#F6E7A6]"
-                    : "border-b border-transparent hover:text-white"
-                  }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Desktop: Logo */}
-        <div className="hidden md:absolute md:left-12 md:top-7 md:block">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full">
-            <button
-              type="button"
-              aria-label="Home"
-              onClick={handleLogoClick}
-              className="relative z-50 flex h-full w-full cursor-pointer items-center justify-center"
-            >
-              <img
-                src="/media/png_logo.png"
-                alt="Logo"
-                className="h-full w-full rounded-full object-cover scale-150"
-              />
-            </button>
-          </div>
-        </div>
-
-      </nav>
-    </header>
-  );
+              {link.label}
+            </Link>
+          );
+        })}
+      </div>
+    </nav>
+  </header>
+);
 }

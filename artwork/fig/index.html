@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Fig — Watercolor Study</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5.brush@3.3.0/dist/p5.brush.js"></script>
+    <script src="./fig-geometry.js"></script>
+    <script src="./sketch.js" defer></script>
+  </head>
+  <body>
+    <main class="study">
+      <header class="masthead">
+        <p class="eyebrow">BOTANICAL STUDY <span>NO. 01</span></p>
+        <h1>The fig</h1>
+        <p class="subtitle">A watercolor meditation on possibility</p>
+        <div class="rule" aria-hidden="true"></div>
+      </header>
+
+      <section class="painting" aria-label="Procedural watercolor of a halved fig">
+        <div id="canvas-stage">
+          <div id="sketch" aria-label="Transparent watercolor painting of a halved fig"></div>
+          <p id="render-status" role="status">Preparing the painting…</p>
+        </div>
+      </section>
+
+      <footer class="caption">
+        <div>
+          <p class="caption-title">Ficus carica</p>
+          <p class="caption-note">Cut fruit, pith &amp; seeds</p>
+        </div>
+        <div class="settings" aria-label="Rendering settings">
+          <span>DETAIL&nbsp; 65</span>
+          <span>TRANSPARENCY&nbsp; 75</span>
+          <span>SOFTNESS&nbsp; 60</span>
+        </div>
+        <div class="actions">
+          <button id="repaint" type="button" disabled>Repaint</button>
+          <button id="export" type="button" disabled>Export PNG</button>
+        </div>
+      </footer>
+      <p class="colophon">An original procedural painting for Fig Magazine</p>
+    </main>
+  </body>
+</html>

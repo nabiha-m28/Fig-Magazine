@@ -1,0 +1,217 @@
+:root {
+  color-scheme: light;
+  --ink: #38372f;
+  --muted: #827d70;
+  --rule: #ded8c9;
+  --paper: #f5f2e9;
+  --green: #526348;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(255 255 255 / 68%), transparent 58%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+
+.study {
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+  padding: clamp(32px, 7vh, 68px) 0 30px;
+}
+
+.masthead {
+  text-align: center;
+}
+
+.eyebrow,
+.settings,
+.colophon {
+  font-family: "DM Mono", monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--green);
+  font-size: 10px;
+}
+
+.eyebrow span {
+  margin-left: 12px;
+  color: #a49d8c;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(40px, 7vw, 66px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 13px 0 24px;
+  color: var(--muted);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(14px, 2vw, 17px);
+  font-style: italic;
+}
+
+.rule {
+  width: 52px;
+  height: 1px;
+  margin: 0 auto;
+  background: #a9a18f;
+}
+
+.painting {
+  width: min(100%, 700px);
+  margin: 18px auto 0;
+}
+
+#canvas-stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: #f7f5ef;
+  background-image:
+    linear-gradient(45deg, #e8e4da 25%, transparent 25%),
+    linear-gradient(-45deg, #e8e4da 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e8e4da 75%),
+    linear-gradient(-45deg, transparent 75%, #e8e4da 75%);
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+  background-size: 16px 16px;
+}
+
+#sketch {
+  width: 100%;
+  line-height: 0;
+}
+
+#sketch canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+#sketch canvas.p5-source {
+  display: none !important;
+}
+
+#sketch canvas#fig-output {
+  display: block !important;
+}
+
+#render-status {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  margin: 0;
+  color: #6f6a5d;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+}
+
+.caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  width: min(100%, 700px);
+  margin: 18px auto 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+}
+
+.caption-title {
+  margin: 0 0 4px;
+  color: var(--green);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+}
+
+.caption-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 12px;
+  color: #777263;
+  font-size: 8px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+}
+
+button {
+  border: 1px solid #c9c1b1;
+  border-radius: 2px;
+  padding: 8px 10px;
+  background: transparent;
+  color: #514d42;
+  font: 10px "DM Mono", monospace;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.colophon {
+  margin: 21px 0 0;
+  color: #a49d8c;
+  font-size: 8px;
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .study {
+    width: min(100% - 28px, 500px);
+    padding-top: 34px;
+  }
+
+  .caption {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .settings {
+    order: 3;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+}

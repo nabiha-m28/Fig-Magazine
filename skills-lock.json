@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "watercolor-obj": {
+      "commit": "2db2298ab8fc6e9820d0ccb4934e7793ea08f8ea",
+      "computedHash": "cbce7742503a807a03248021f222c8c4264f03d661db32bf1f50040c193bd096",
+      "skillPath": "watercolor-skills/watercolor-obj/SKILL.md",
+      "source": "morikyl/skills",
+      "sourceType": "github"
+    },
+    "watercolor-obj-p5": {
+      "commit": "2db2298ab8fc6e9820d0ccb4934e7793ea08f8ea",
+      "computedHash": "347e3e798b43e37bd98b80e02c597c47cbd4b7933cbeefe297b4599f4bca38a0",
+      "skillPath": "watercolor-skills/watercolor-obj-p5/SKILL.md",
+      "source": "morikyl/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
